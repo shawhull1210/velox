@@ -388,3 +388,37 @@ add_test(
 )
 
 target_link_libraries(velox_driver_test velox_exec velox_exec_test_lib GTest::gtest)
+
+
+add_executable(vector_basics_demo1
+    VectorBasicsDemo1.cpp
+)
+target_link_libraries(vector_basics_demo1
+    velox_vector      # Vector related
+    velox_memory      # memory management
+    velox_type        # type system
+)
+
+add_executable(vector_encoding_demo2 VectorEncodingDemo2.cpp)
+target_link_libraries(vector_encoding_demo2
+    velox_vector
+    velox_memory
+    velox_type
+)
+
+add_executable(complex_types_demo3 ComplexTypesDemo3.cpp)
+target_link_libraries(complex_types_demo3
+    velox_vector
+    velox_memory
+    velox_type
+)
+
+add_executable(my_string_length_function_demo4 MyStringLengthFunctionDemo4.cpp)
+target_link_libraries(my_string_length_function_demo4
+    velox_vector
+    velox_memory
+    velox_type
+    velox_expression
+    velox_functions_lib
+    velox_parse_expression
+)
